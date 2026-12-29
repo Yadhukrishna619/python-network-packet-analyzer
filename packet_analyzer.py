@@ -8,7 +8,7 @@ def analyze_packets(file_path):
     """Read and analyze packets from a PCAP file."""
 
     try:
-        packets = rdpcap(file_path)
+        packets = rdpcap(str(file_path))
 
     except FileNotFoundError:
         print("\nError: PCAP file not found.")
@@ -102,10 +102,25 @@ def main():
     print("             PYTHON NETWORK PACKET ANALYZER")
     print("=" * 55)
 
-    file_path = input("\nEnter the PCAP file path: ").strip().strip('"')
+    default_file = (
+        Path(__file__).resolve().parent
+        / "samples"
+        / "sample.pcap"
+    )
 
-    if not Path(file_path).is_file():
-        print("\nError: File does not exist.")
+    file_path = input(
+        "\nEnter the PCAP file path "
+        "[Press Enter for sample]: "
+    ).strip().strip('"')
+
+    if not file_path:
+        file_path = default_file
+        print(f"\nUsing default sample: {file_path}")
+
+    file_path = Path(file_path)
+
+    if not file_path.is_file():
+        print(f"\nError: File does not exist: {file_path}")
         return
 
     analyze_packets(file_path)

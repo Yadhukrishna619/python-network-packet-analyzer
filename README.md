@@ -98,6 +98,42 @@ The included sample capture contains five artificial packets.
 
 ## Disclaimer
 
+## Default Sample PCAP Support
+
+The analyzer includes a sample packet capture file
+(`samples/sample.pcap`) for testing without requiring
+a separate PCAP file.
+
+### Using the default sample
+
+Run the analyzer:
+
+```powershell
+python .\packet_analyzer.py
+```
+
+When prompted, press **Enter** without entering a file path.
+
+The analyzer automatically loads the bundled sample PCAP file.
+
+### Using a custom PCAP file
+
+Run the analyzer:
+
+```powershell
+python .\packet_analyzer.py
+```
+
+Enter the path to your PCAP file when prompted.
+
+Example:
+
+```text
+C:\Users\HP\Downloads\capture.pcap
+```
+
+The analyzer will process the specified file if it exists.
+
 This project is intended for educational and defensive cybersecurity purposes. Analyze only packet captures that you own or have permission to inspect.
 
 ## Author
